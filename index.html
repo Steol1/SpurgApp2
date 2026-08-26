@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1a23" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Pozzetti v4 | Rendicontazione Spurghi</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="eyebrow">RENDICONTAZIONE SPURGHI</div>
+    <h1>Pozzetti</h1>
+  </div>
+  <div id="netBadge" class="badge">● ONLINE</div>
+</header>
+
+<main>
+  <section id="setupView" class="view active">
+    <div class="card hero">
+      <h2>Apri una commessa</h2>
+      <p>Definisci il Comune e il numero di pozzetti previsti. Il censimento nascerà sul campo, intervento dopo intervento.</p>
+      <label>Commessa / Lotto
+        <input id="jobName" placeholder="Es. Spurghi 2026 - Lotto 2" value="Spurghi 2026" />
+      </label>
+      <label>Comune
+        <select id="municipality">
+          <option value="">Seleziona Comune...</option>
+          <option value="ANNONE DI BRIANZA">ANNONE DI BRIANZA</option>
+          <option value="BARZAGO">BARZAGO</option>
+          <option value="BARZANO&#x27;">BARZANO&#x27;</option>
+          <option value="BOSISIO PARINI">BOSISIO PARINI</option>
+          <option value="BULCIAGO">BULCIAGO</option>
+          <option value="CALCO">CALCO</option>
+          <option value="CASATENOVO">CASATENOVO</option>
+          <option value="CASSAGO BRIANZA">CASSAGO BRIANZA</option>
+          <option value="CASTELLO DI BRIANZA">CASTELLO DI BRIANZA</option>
+          <option value="CERNUSCO LOMBARDONE">CERNUSCO LOMBARDONE</option>
+          <option value="CESANA BRIANZA">CESANA BRIANZA</option>
+          <option value="COLLE BRIANZA">COLLE BRIANZA</option>
+          <option value="COSTA MASNAGA">COSTA MASNAGA</option>
+          <option value="CREMELLA">CREMELLA</option>
+          <option value="DOLZAGO">DOLZAGO</option>
+          <option value="ELLO">ELLO</option>
+          <option value="GALBIATE">GALBIATE</option>
+          <option value="GARBAGNATE MONASTERO">GARBAGNATE MONASTERO</option>
+          <option value="GARLATE">GARLATE</option>
+          <option value="IMBERSAGO">IMBERSAGO</option>
+          <option value="LASNIGO">LASNIGO</option>
+          <option value="LA VALLETTA BRIANZA">LA VALLETTA BRIANZA</option>
+          <option value="LOMAGNA">LOMAGNA</option>
+          <option value="MERATE">MERATE</option>
+          <option value="MISSAGLIA">MISSAGLIA</option>
+          <option value="MOLTENO">MOLTENO</option>
+          <option value="MONTEVECCHIA">MONTEVECCHIA</option>
+          <option value="MONTICELLO BRIANZA">MONTICELLO BRIANZA</option>
+          <option value="NIBIONNO">NIBIONNO</option>
+          <option value="OGGIONO">OGGIONO</option>
+          <option value="OLGIATE MOLGORA">OLGIATE MOLGORA</option>
+          <option value="OLGINATE">OLGINATE</option>
+          <option value="OSNAGO">OSNAGO</option>
+          <option value="PADERNO D&#x27;ADDA">PADERNO D&#x27;ADDA</option>
+          <option value="PESCATE">PESCATE</option>
+          <option value="PUSIANO">PUSIANO</option>
+          <option value="ROBBIATE">ROBBIATE</option>
+          <option value="ROGENO">ROGENO</option>
+          <option value="SANTA MARIA HOE&#x27;">SANTA MARIA HOE&#x27;</option>
+          <option value="SIRONE">SIRONE</option>
+          <option value="SIRTORI">SIRTORI</option>
+          <option value="SUELLO">SUELLO</option>
+          <option value="TORRE DE&#x27; BUSI">TORRE DE&#x27; BUSI</option>
+          <option value="VALGREGHENTINO">VALGREGHENTINO</option>
+          <option value="VERDERIO">VERDERIO</option>
+          <option value="VIGANO&#x27;">VIGANO&#x27;</option>
+          <option value="AIRUNO">AIRUNO</option>
+          <option value="BRIVIO">BRIVIO</option>
+          <option value="CALOLZIOCORTE">CALOLZIOCORTE</option>
+          <option value="CARENNO">CARENNO</option>
+          <option value="ERVE">ERVE</option>
+          <option value="MONTE MARENZO">MONTE MARENZO</option>
+          <option value="VERCURAGO">VERCURAGO</option>
+          <option value="LECCO">LECCO</option>
+          <option value="ABBADIA LARIANA">ABBADIA LARIANA</option>
+          <option value="BALLABIO">BALLABIO</option>
+          <option value="BELLANO">BELLANO</option>
+          <option value="CIVATE">CIVATE</option>
+          <option value="COLICO">COLICO</option>
+          <option value="CREMENO">CREMENO</option>
+          <option value="MALGRATE">MALGRATE</option>
+          <option value="MANDELLO">MANDELLO</option>
+          <option value="MOGGIO">MOGGIO</option>
+          <option value="PASTURO">PASTURO</option>
+          <option value="VALMADRERA">VALMADRERA</option>
+          <option value="VARENNA">VARENNA</option>
+        </select>
+      </label>
+      <div id="jobCatalogMeta" class="catalog-meta"></div>
+      <label>Pozzetti previsti
+        <input id="targetCount" type="number" min="1" step="1" placeholder="Quantità da definire" />
+      </label>
+      <label>Classificazione commessa
+        <input id="jobClass" readonly />
+      </label>
+      <button id="openJobBtn" class="btn primary big">APRI COMMESSA</button>
+    </div>
+    <div class="card portfolio">
+      <div class="section-title">Portafoglio commesse 2026</div>
+      <div class="portfolio-grid">
+        <div><strong>66</strong><span>Comuni</span></div>
+        <div><strong>21.603</strong><span>In scheda</span></div>
+        <div><strong>2.800</strong><span>Non in scheda</span></div>
+        <div><strong>24.403</strong><span>Quantificati</span></div>
+      </div>
+    </div>
+    <div class="card small-note">
+      <strong>Regola del sistema:</strong> il record nasce dalla foto PRIMA con coordinate GPS. Senza foto DOPO e controlli minimi non diventa rendicontabile. I Comuni con quantità non definita restano distinti da quelli con quantità pari a zero.
+    </div>
+  </section>
+
+  <section id="dashboardView" class="view">
+    <div class="jobhead">
+      <button id="changeJobBtn" class="iconbtn" aria-label="Cambia commessa">‹</button>
+      <div>
+        <div id="jobTitle" class="eyebrow"></div>
+        <h2 id="municipalityTitle"></h2>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-top">
+        <div>
+          <div class="muted">ESEGUITI / PREVISTI</div>
+          <div class="progress-number"><span id="doneCount">0</span> <small>/ <span id="targetLabel">0</span></small></div>
+        </div>
+        <div id="progressPct" class="pct">0%</div>
+      </div>
+      <div class="bar"><div id="progressBar"></div></div>
+      <div class="kpis">
+        <div><span id="validCount">0</span><small>Validi</small></div>
+        <div><span id="reviewCount">0</span><small>Da verificare</small></div>
+        <div><span id="blockedCount">0</span><small>Non eseguibili</small></div>
+      </div>
+    </div>
+
+    <button id="newBtn" class="btn capture">📷 NUOVO POZZETTO</button>
+
+    <div class="grid2">
+      <button data-go="mapView" class="btn secondary">🗺 MAPPA</button>
+      <button data-go="listView" class="btn secondary">📋 INTERVENTI</button>
+      <button data-go="anomalyView" class="btn secondary">⚠️ ANOMALIE</button>
+      <button data-go="exportView" class="btn secondary">⬇️ OUTPUT</button>
+    </div>
+
+    <div class="card recent">
+      <div class="section-title">Ultimi interventi</div>
+      <div id="recentList" class="list empty">Nessun intervento registrato.</div>
+    </div>
+  </section>
+
+  <section id="captureView" class="view">
+    <div class="jobhead">
+      <button data-go="dashboardView" class="iconbtn">‹</button>
+      <div><div class="eyebrow">NUOVO INTERVENTO</div><h2 id="draftId">Pozzetto</h2></div>
+    </div>
+
+    <div class="stepper"><span class="on">1 Stato di fatto</span><span>2 Dati fisici</span><span>3 Lavoro eseguito</span><span>4 Esito</span></div>
+
+    <div class="card">
+      <h3>1. Stato di fatto</h3>
+      <div id="beforePreview" class="photo-placeholder">Nessuna foto</div>
+      <button id="beforeBtn" class="btn primary big field-action">📷 SCATTA FOTO PRIMA</button>
+      <input id="beforeInput" class="hidden" type="file" accept="image/*" capture="environment" />
+      <div id="beforeMeta" class="meta"></div>
+    </div>
+
+    <div class="card">
+      <h3>2. Dati fisici</h3>
+      <div class="field-label">Tipologia</div>
+      <div class="choice-grid" id="assetTypeChoices" role="group" aria-label="Tipologia">
+        <button type="button" class="choice-btn selected" data-asset="Caditoia">Caditoia</button>
+        <button type="button" class="choice-btn" data-asset="Griglia">Griglia</button>
+        <button type="button" class="choice-btn" data-asset="Pozzetto">Pozzetto</button>
+        <button type="button" class="choice-btn" data-asset="Altro">Altro</button>
+      </div>
+      <input id="assetType" type="hidden" value="Caditoia">
+      <label>Condizione iniziale
+        <select id="initialCondition"><option>Normale</option><option>Molto ostruito</option><option>Pieno</option><option>Non apribile</option><option>Danneggiato</option></select>
+      </label>
+    </div>
+
+    <div class="card">
+      <h3>3. LAVORO ESEGUITO</h3>
+      <p class="muted">Scattare la foto con il pozzetto ancora aperto e la pulizia visibile.</p>
+      <div id="afterPreview" class="photo-placeholder">Nessuna foto</div>
+      <button id="afterBtn" class="btn primary big field-action">📷 SCATTA FOTO DOPO</button>
+      <input id="afterInput" class="hidden" type="file" accept="image/*" capture="environment" />
+      <div id="afterMeta" class="meta"></div>
+    </div>
+
+    <div class="card">
+      <h3>4. Esito</h3>
+      <div class="field-label">Esito intervento</div>
+      <div class="choice-grid outcome-grid" id="outcomeChoices" role="group" aria-label="Esito intervento">
+        <button type="button" class="choice-btn selected" data-outcome="Pulito">Pulito</button>
+        <button type="button" class="choice-btn" data-outcome="Parzialmente pulito 50%">Parzialmente pulito 50%</button>
+        <button type="button" class="choice-btn" data-outcome="Non apribile">Non apribile</button>
+        <button type="button" class="choice-btn" data-outcome="Danneggiato">Danneggiato</button>
+      </div>
+      <input id="outcome" type="hidden" value="Pulito">
+      <label>Note
+        <textarea id="notes" rows="3" placeholder="Es. forte presenza di sabbia e fogliame"></textarea>
+      </label>
+      <div id="validationBox" class="validation"></div>
+      <label id="duplicateConfirmWrap" class="check hidden"><input id="duplicateConfirm" type="checkbox" /> Confermo che è un pozzetto distinto da quello vicino già censito.</label>
+      <button id="saveBtn" class="btn success big field-action">✓ CHIUDI E RENDICONTA</button>
+    </div>
+  </section>
+
+  <section id="listView" class="view">
+    <div class="jobhead"><button data-go="dashboardView" class="iconbtn">‹</button><div><div class="eyebrow">REGISTRO</div><h2>Interventi</h2></div></div>
+    <input id="searchInput" placeholder="Cerca ID, esito, note..." />
+    <div id="fullList" class="list"></div>
+  </section>
+
+  <section id="anomalyView" class="view">
+    <div class="jobhead"><button data-go="dashboardView" class="iconbtn">‹</button><div><div class="eyebrow">CONTROLLO</div><h2>Anomalie</h2></div></div>
+    <div id="anomalyList" class="list"></div>
+  </section>
+
+  <section id="mapView" class="view">
+    <div class="jobhead"><button data-go="dashboardView" class="iconbtn">‹</button><div><div class="eyebrow">CENSIMENTO GENERATO</div><h2>Mappa locale</h2></div></div>
+    <div class="card small-note">Questa versione mostra i punti censiti anche offline. Toccando un punto puoi aprire la posizione nella cartografia del telefono quando disponibile.</div>
+    <div id="mapBox" class="mapbox"><svg id="mapSvg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"></svg><div id="mapEmpty" class="mapempty">Nessun punto censito.</div></div>
+    <div class="legend"><span>● valido</span><span>◆ da verificare</span><span>× non eseguibile</span></div>
+  </section>
+
+  <section id="exportView" class="view">
+    <div class="jobhead"><button data-go="dashboardView" class="iconbtn">‹</button><div><div class="eyebrow">OUTPUT DI GARA</div><h2>Esporta</h2></div></div>
+    <div class="card">
+      <h3>Rendicontazione tabellare</h3>
+      <p>Una riga per pozzetto, con coordinate PRIMA/DOPO, accuratezza, distanza, tempi, esito e stato di validazione.</p>
+      <button id="csvBtn" class="btn primary big">SCARICA CSV</button>
+    </div>
+    <div class="card">
+      <h3>GIS</h3>
+      <p>FeatureCollection GeoJSON utilizzabile in QGIS e altri sistemi cartografici.</p>
+      <button id="geoBtn" class="btn primary big">SCARICA GEOJSON</button>
+    </div>
+    <div class="card">
+      <h3>Report fotografico</h3>
+      <p>Genera un registro stampabile con scheda PRIMA/DOPO per ogni intervento. Dal browser può essere salvato in PDF.</p>
+      <button id="reportBtn" class="btn secondary big">GENERA REPORT</button>
+    </div>
+    <div class="card dangerzone">
+      <h3>Gestione dati locali</h3>
+      <button id="wipeBtn" class="btn danger">CANCELLA DATI DELLA COMMESSA</button>
+    </div>
+  </section>
+</main>
+
+<div id="hardwareHint" class="hardware-hint" aria-live="polite">
+  <div class="hardware-key">VOL +</div>
+  <div><small>AZIONE PRINCIPALE</small><strong id="hardwareActionLabel">—</strong></div>
+  <div class="hardware-key secondary-key">VOL −</div>
+  <div class="hardware-back"><small>INDIETRO</small></div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

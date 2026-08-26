@@ -1,0 +1,10 @@
+{
+  "name":"Pozzetti - Rendicontazione Spurghi",
+  "short_name":"Pozzetti",
+  "start_url":"./index.html",
+  "display":"standalone",
+  "background_color":"#07131a",
+  "theme_color":"#0a1a23",
+  "description":"PWA per censimento e rendicontazione fotografica georeferenziata di pozzetti/caditoie.",
+  "icons":[{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
