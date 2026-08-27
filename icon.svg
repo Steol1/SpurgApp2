@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#07131a"/><circle cx="256" cy="256" r="158" fill="#ff7a00"/><circle cx="256" cy="256" r="118" fill="#0d202a"/><g stroke="#ff7a00" stroke-width="20" stroke-linecap="round"><path d="M188 182l136 148"/><path d="M324 182L188 330"/><path d="M160 256h192"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SpurgApp">
+  <rect x="34" y="34" width="444" height="444" rx="92" fill="#ff7a00"/>
+  <rect x="66" y="66" width="380" height="380" rx="70" fill="#07131a" stroke="#07131a" stroke-width="12"/>
+  <g fill="none" stroke="#ff7a00" stroke-width="16" stroke-linecap="round" opacity=".95">
+    <path d="M112 142h288M112 198h288M112 256h288M112 314h288M112 370h288"/>
+    <path d="M150 110v292M218 110v292M294 110v292M362 110v292" opacity=".55"/>
+  </g>
+  <path d="M352 154c-20-20-55-32-94-32-69 0-116 31-116 80 0 47 38 67 106 78 60 10 78 18 78 39 0 22-26 35-65 35-42 0-79-14-108-42" fill="none" stroke="#ff7a00" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="96" cy="96" r="15" fill="#ff7a00"/><circle cx="416" cy="96" r="15" fill="#ff7a00"/><circle cx="96" cy="416" r="15" fill="#ff7a00"/><circle cx="416" cy="416" r="15" fill="#ff7a00"/>
+</svg>

@@ -13,9 +13,12 @@
 </head>
 <body>
 <header class="topbar">
-  <div>
-    <div class="eyebrow">RENDICONTAZIONE SPURGHI</div>
-    <h1>SpurgApp</h1>
+  <div class="top-brand">
+    <img class="top-logo" src="icons/icon.svg" alt="" />
+    <div class="top-brand-copy">
+      <div class="top-name"><span>Spurg</span><b>App</b></div>
+      <div class="top-tagline">Tracciabilità digitale degli interventi di spurgo</div>
+    </div>
   </div>
   <div class="top-actions">
     <button id="adminTopBtn" class="top-mini hidden" type="button">ADMIN</button>
@@ -26,22 +29,29 @@
 
 <main>
   <section id="loginView" class="view active">
-    <div class="card hero login-card">
-      <div class="brand-banner" aria-label="SpurgApp - Tracciabilità digitale degli interventi di spurgo">
-        <div class="brand-badge">S</div>
-        <div class="brand-copy"><strong>SpurgApp</strong><span>Tracciabilità digitale degli interventi di spurgo</span></div>
+    <div class="login-shell">
+      <div class="card login-panel">
+        <div class="eyebrow login-eyebrow">ACCESSO RISERVATO</div>
+        <h2>Identificazione operatore</h2>
+        <p class="muted">Accesso alle commesse assegnate e alla rendicontazione sul campo.</p>
+        <label>Nome utente
+          <input id="loginUsername" autocomplete="username" placeholder="Nome utente" />
+        </label>
+        <label>Password
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" />
+        </label>
+        <button id="loginBtn" class="btn primary big">ACCEDI</button>
+        <div class="cover-version">Versione 11</div>
+        <div class="dev-credentials"><strong>Primo accesso sviluppo</strong><br>Utente: <code>admin</code> · Password: <code>admin</code><br><small>Da eliminare quando collegheremo Microsoft Entra ID.</small></div>
       </div>
-      <div class="eyebrow">ACCESSO RISERVATO</div>
-      <h2>Identificazione operatore</h2>
-      <p class="muted">Accesso alle commesse assegnate e alla rendicontazione sul campo.</p>
-      <label>Nome utente
-        <input id="loginUsername" autocomplete="username" placeholder="Nome utente" />
-      </label>
-      <label>Password
-        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" />
-      </label>
-      <button id="loginBtn" class="btn primary big">ACCEDI</button>
-      <div class="dev-credentials"><strong>Primo accesso sviluppo</strong><br>Utente: <code>admin</code> · Password: <code>admin</code><br><small>Da eliminare quando collegheremo Microsoft Entra ID.</small></div>
+
+      <aside class="card login-features" aria-label="Funzioni SpurgApp">
+        <div class="feature-row"><div class="feature-icon">✓</div><div><strong>Commesse e lotti</strong><span>Gestisci le commesse assegnate e i lotti di intervento.</span></div></div>
+        <div class="feature-row"><div class="feature-icon">◉</div><div><strong>Rilievi e fotografie</strong><span>Rileva i pozzetti sul campo e documenta ogni intervento.</span></div></div>
+        <div class="feature-row"><div class="feature-icon">✓</div><div><strong>Rendicontazione</strong><span>Traccia e rendiconta gli interventi in modo semplice e rapido.</span></div></div>
+        <div class="feature-row secure"><div class="feature-icon">✓</div><div><strong>Dati sicuri e sincronizzati</strong><span>I dati saranno disponibili sui sistemi aziendali Microsoft 365.</span></div></div>
+        <div class="service-skyline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span class="truck">▰</span></div>
+      </aside>
     </div>
   </section>
 
