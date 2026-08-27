@@ -1,0 +1,11 @@
+<!-- Inserire in android/app/src/main/AndroidManifest.xml -->
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-feature android:name="android.hardware.camera.any" android:required="true" />
+
+<!-- Dentro <application> -->
+<activity
+    android:name=".CameraActivity"
+    android:screenOrientation="portrait"
+    android:exported="false" />

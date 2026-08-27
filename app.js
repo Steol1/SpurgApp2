@@ -72,9 +72,12 @@ function resetCaptureUI(){
 }
 
 function getGps(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('Geolocalizzazione non disponibile'));navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy,altitude:p.coords.altitude,heading:p.coords.heading,speed:p.coords.speed,capturedAt:nowIso()}),e=>rej(new Error(e.message)),{enableHighAccuracy:true,timeout:15000,maximumAge:0})})}
-async function beginCapture(which){const btn=which==='before'?$('#beforeBtn'):$('#afterBtn');const old=btn.textContent;btn.disabled=true;btn.textContent='📍 ACQUISIZIONE GPS...';try{const gps=await getGps();draft[which+'Gps']=gps;toast(`GPS acquisito ±${fmtNum(gps.accuracy,1)} m`);$(which==='before'?'#beforeInput':'#afterInput').click()}catch(e){toast('GPS non acquisito: '+e.message);draft[which+'Gps']=null}finally{btn.disabled=false;btn.textContent=old;validateDraft()}}
+function nativeCameraAvailable(){return !!(window.SpurgNativeCamera && typeof window.SpurgNativeCamera.open==='function')}
+function dataUrlToFile(dataUrl,name){const [meta,b64]=dataUrl.split(',');const mime=(meta.match(/data:([^;]+)/)||[])[1]||'image/jpeg';const bin=atob(b64);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new File([bytes],name,{type:mime,lastModified:Date.now()})}
+
+async function beginCapture(which){const btn=which==='before'?$('#beforeBtn'):$('#afterBtn');const old=btn.textContent;btn.disabled=true;btn.textContent='📍 ACQUISIZIONE GPS...';try{const gps=await getGps();draft[which+'Gps']=gps;toast(`GPS acquisito ±${fmtNum(gps.accuracy,1)} m`);if(nativeCameraAvailable()){btn.textContent='📷 APERTURA FOTOCAMERA...';window.SpurgNativeCamera.open(which)}else{$(which==='before'?'#beforeInput':'#afterInput').click()}}catch(e){toast('GPS non acquisito: '+e.message);draft[which+'Gps']=null}finally{btn.disabled=false;btn.textContent=old;validateDraft()}}
 async function photoChosen(which,file){if(!file)return;draft[which+'Photo']=file;draft[which+'At']=nowIso();const url=URL.createObjectURL(file);const box=$(which==='before'?'#beforePreview':'#afterPreview');box.innerHTML=`<img alt="Foto ${which}" src="${url}">`;const gps=draft[which+'Gps'];$(which==='before'?'#beforeMeta':'#afterMeta').innerHTML=gps?`📍 ${gps.lat.toFixed(6)}, ${gps.lon.toFixed(6)}<br>Precisione ±${fmtNum(gps.accuracy,1)} m · ${fmtDate(draft[which+'At'])}`:`⚠️ Foto presente ma GPS assente`;
-  if(which==='before')await findDuplicate();validateDraft();updateTimer()
+  if(which==='before')await findDuplicate();validateDraft()
 }
 async function findDuplicate(){draft.duplicateCandidate=null;if(!draft.beforeGps)return;let best=null;for(const r of currentRows){if(!r.beforeGps)continue;const d=haversine(draft.beforeGps,r.beforeGps);if(d<=8 && (!best||d<best.distance))best={id:r.id,distance:d}}draft.duplicateCandidate=best;$('#duplicateConfirmWrap').classList.toggle('hidden',!best);if(best)toast(`Possibile duplicato: ${best.id} a ${fmtNum(best.distance,1)} m`)}
 
@@ -162,6 +165,20 @@ window.PozzettiHardware={
   action:(name)=>String(name).toUpperCase()==='PRIMARY'?triggerPrimaryHardware('native'):String(name).toUpperCase()==='BACK'?triggerBackHardware():false
 };
 window.addEventListener('pozzetti-hardware',e=>window.PozzettiHardware.action(e.detail?.action));
+
+// API chiamata dalla fotocamera nativa Android: lo scatto viene accettato automaticamente.
+window.PozzettiNativeCamera={
+  receive:async(which,dataUrl)=>{
+    try{
+      const file=dataUrlToFile(dataUrl,`${draft?.id||'pozzetto'}_${which}_${Date.now()}.jpg`);
+      await photoChosen(which,file);
+      toast('✓ FOTO ACQUISITA');
+      try{navigator.vibrate?.([45,35,45])}catch(_e){}
+      setTimeout(updateHardwareHint,80);
+    }catch(e){console.error(e);toast('Errore acquisizione foto: '+e.message)}
+  },
+  cancelled:()=>toast('Scatto annullato')
+};
 
 function setChoice(kind,value){
   const input=$('#'+kind); if(input) input.value=value;
