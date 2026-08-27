@@ -51,7 +51,7 @@ function fillMunicipalitySelectForUser(){
   const sel=$('#municipality'), allowed=new Set(assignedMunicipalities());
   const rows=ACTIVE_JOB_CATALOG_2026.filter(j=>allowed.has(j.municipality));
   sel.innerHTML='<option value="">Seleziona Comune...</option>'+rows.map(j=>`<option value="${escapeHtml(j.municipality)}">${escapeHtml(j.municipality)}</option>`).join('');
-  $('#jobCatalogMeta').textContent=currentUser?.role==='OPERATOR'?`${rows.length} commesse assegnate all'operatore.`:`${rows.length} Comuni disponibili.`;
+  $('#jobCatalogMeta').textContent=currentUser?.role==='OPERATOR'?`${rows.length} Comuni assegnati all'operatore.`:`${rows.length} Comuni disponibili.`;
 }
 function syncPendingCount(){return currentRows.filter(r=>(r.syncState||'PENDING')!=='SYNCED').length}
 function renderSyncState(){if(!currentJob)return;const n=syncPendingCount();$('#syncCount').textContent=n;$('#syncHeadline').textContent=n?`${n} intervent${n===1?'o':'i'} da sincronizzare`:'Archivio locale allineato';$('#syncSub').textContent='Microsoft 365 non ancora collegato · dati conservati sul dispositivo';$('#operatorContext').innerHTML=`<strong>${escapeHtml(currentUser?.fullName||'')}</strong> · ${escapeHtml(currentUser?.role||'')} ${currentUser?.team?'· '+escapeHtml(currentUser.team):''}`}
@@ -69,11 +69,11 @@ function setupJobCatalog(){
   const available=ACTIVE_JOB_CATALOG_2026.filter(j=>allowed.has(j.municipality));
   sel.innerHTML='<option value="">Seleziona Comune...</option>'+available.map(j=>`<option value="${escapeHtml(j.municipality)}">${escapeHtml(j.municipality)}</option>`).join('');
   sel.onchange=()=>applyCatalogSelection(sel.value);
-  $('#jobCatalogMeta').textContent=currentUser?.role==='OPERATOR'?`${assignedMunicipalities().length} commesse assegnate.`:`${ACTIVE_JOB_CATALOG_2026.length} commesse valorizzate.`;
+  $('#jobCatalogMeta').textContent=currentUser?.role==='OPERATOR'?`${assignedMunicipalities().length} Comuni assegnati.`:`${ACTIVE_JOB_CATALOG_2026.length} Comuni disponibili.`;
 }
 function applyCatalogSelection(name, preserveTarget=false){
   const j=JOB_CATALOG_2026.find(x=>x.municipality===name);
-  if(!j){$('#jobCatalogMeta').textContent='Seleziona un Comune del portafoglio 2026.';$('#jobClass').value='';if(!preserveTarget)$('#targetCount').value='';return}
+  if(!j){$('#jobCatalogMeta').textContent='Seleziona un Comune disponibile.';$('#jobClass').value='';if(!preserveTarget)$('#targetCount').value='';return}
   $('#jobClass').value=j.jobClass;
   if(!preserveTarget)$('#targetCount').value=j.target??'';
   $('#targetCount').readOnly=j.target!=null;
