@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a1a23" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SpurgApp v8 | Rendicontazione Spurghi</title>
+  <title>SpurgApp | Tracciabilità digitale degli interventi di spurgo</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
@@ -27,10 +27,13 @@
 <main>
   <section id="loginView" class="view active">
     <div class="card hero login-card">
-      <div class="login-mark">SpurgApp</div>
-      <div class="eyebrow">ACCESSO SPURGAPP</div>
+      <div class="brand-banner" aria-label="SpurgApp - Tracciabilità digitale degli interventi di spurgo">
+        <div class="brand-badge">S</div>
+        <div class="brand-copy"><strong>SpurgApp</strong><span>Tracciabilità digitale degli interventi di spurgo</span></div>
+      </div>
+      <div class="eyebrow">ACCESSO RISERVATO</div>
       <h2>Identificazione operatore</h2>
-      <p class="muted">In produzione l'accesso sarà gestito da Microsoft Entra ID. In questa build usiamo utenze locali create dall'area Admin per completare e collaudare il flusso.</p>
+      <p class="muted">Accesso alle commesse assegnate e alla rendicontazione sul campo.</p>
       <label>Nome utente
         <input id="loginUsername" autocomplete="username" placeholder="Nome utente" />
       </label>
@@ -52,72 +55,6 @@
       <label>Comune
         <select id="municipality">
           <option value="">Seleziona Comune...</option>
-          <option value="ANNONE DI BRIANZA">ANNONE DI BRIANZA</option>
-          <option value="BARZAGO">BARZAGO</option>
-          <option value="BARZANO&#x27;">BARZANO&#x27;</option>
-          <option value="BOSISIO PARINI">BOSISIO PARINI</option>
-          <option value="BULCIAGO">BULCIAGO</option>
-          <option value="CALCO">CALCO</option>
-          <option value="CASATENOVO">CASATENOVO</option>
-          <option value="CASSAGO BRIANZA">CASSAGO BRIANZA</option>
-          <option value="CASTELLO DI BRIANZA">CASTELLO DI BRIANZA</option>
-          <option value="CERNUSCO LOMBARDONE">CERNUSCO LOMBARDONE</option>
-          <option value="CESANA BRIANZA">CESANA BRIANZA</option>
-          <option value="COLLE BRIANZA">COLLE BRIANZA</option>
-          <option value="COSTA MASNAGA">COSTA MASNAGA</option>
-          <option value="CREMELLA">CREMELLA</option>
-          <option value="DOLZAGO">DOLZAGO</option>
-          <option value="ELLO">ELLO</option>
-          <option value="GALBIATE">GALBIATE</option>
-          <option value="GARBAGNATE MONASTERO">GARBAGNATE MONASTERO</option>
-          <option value="GARLATE">GARLATE</option>
-          <option value="IMBERSAGO">IMBERSAGO</option>
-          <option value="LASNIGO">LASNIGO</option>
-          <option value="LA VALLETTA BRIANZA">LA VALLETTA BRIANZA</option>
-          <option value="LOMAGNA">LOMAGNA</option>
-          <option value="MERATE">MERATE</option>
-          <option value="MISSAGLIA">MISSAGLIA</option>
-          <option value="MOLTENO">MOLTENO</option>
-          <option value="MONTEVECCHIA">MONTEVECCHIA</option>
-          <option value="MONTICELLO BRIANZA">MONTICELLO BRIANZA</option>
-          <option value="NIBIONNO">NIBIONNO</option>
-          <option value="OGGIONO">OGGIONO</option>
-          <option value="OLGIATE MOLGORA">OLGIATE MOLGORA</option>
-          <option value="OLGINATE">OLGINATE</option>
-          <option value="OSNAGO">OSNAGO</option>
-          <option value="PADERNO D&#x27;ADDA">PADERNO D&#x27;ADDA</option>
-          <option value="PESCATE">PESCATE</option>
-          <option value="PUSIANO">PUSIANO</option>
-          <option value="ROBBIATE">ROBBIATE</option>
-          <option value="ROGENO">ROGENO</option>
-          <option value="SANTA MARIA HOE&#x27;">SANTA MARIA HOE&#x27;</option>
-          <option value="SIRONE">SIRONE</option>
-          <option value="SIRTORI">SIRTORI</option>
-          <option value="SUELLO">SUELLO</option>
-          <option value="TORRE DE&#x27; BUSI">TORRE DE&#x27; BUSI</option>
-          <option value="VALGREGHENTINO">VALGREGHENTINO</option>
-          <option value="VERDERIO">VERDERIO</option>
-          <option value="VIGANO&#x27;">VIGANO&#x27;</option>
-          <option value="AIRUNO">AIRUNO</option>
-          <option value="BRIVIO">BRIVIO</option>
-          <option value="CALOLZIOCORTE">CALOLZIOCORTE</option>
-          <option value="CARENNO">CARENNO</option>
-          <option value="ERVE">ERVE</option>
-          <option value="MONTE MARENZO">MONTE MARENZO</option>
-          <option value="VERCURAGO">VERCURAGO</option>
-          <option value="LECCO">LECCO</option>
-          <option value="ABBADIA LARIANA">ABBADIA LARIANA</option>
-          <option value="BALLABIO">BALLABIO</option>
-          <option value="BELLANO">BELLANO</option>
-          <option value="CIVATE">CIVATE</option>
-          <option value="COLICO">COLICO</option>
-          <option value="CREMENO">CREMENO</option>
-          <option value="MALGRATE">MALGRATE</option>
-          <option value="MANDELLO">MANDELLO</option>
-          <option value="MOGGIO">MOGGIO</option>
-          <option value="PASTURO">PASTURO</option>
-          <option value="VALMADRERA">VALMADRERA</option>
-          <option value="VARENNA">VARENNA</option>
         </select>
       </label>
       <div id="jobCatalogMeta" class="catalog-meta"></div>
@@ -132,7 +69,7 @@
     <div class="card portfolio">
       <div class="section-title">Portafoglio commesse 2026</div>
       <div class="portfolio-grid">
-        <div><strong>66</strong><span>Comuni</span></div>
+        <div><strong>48</strong><span>Commesse valorizzate</span></div>
         <div><strong>21.603</strong><span>In scheda</span></div>
         <div><strong>2.800</strong><span>Non in scheda</span></div>
         <div><strong>24.403</strong><span>Quantificati</span></div>
@@ -180,7 +117,7 @@
       <button data-go="mapView" class="btn secondary">🗺 MAPPA</button>
       <button data-go="listView" class="btn secondary">📋 INTERVENTI</button>
       <button data-go="anomalyView" class="btn secondary">⚠️ ANOMALIE</button>
-      <button data-go="exportView" class="btn secondary">⬇️ OUTPUT</button>
+      <button id="outputBtn" data-go="exportView" class="btn secondary hidden">⬇️ OUTPUT</button>
     </div>
 
     <div class="card recent">
@@ -299,7 +236,7 @@
     <div class="admin-kpis">
       <div><strong id="adminUsersCount">0</strong><span>Utenti</span></div>
       <div><strong id="adminActiveCount">0</strong><span>Attivi</span></div>
-      <div><strong>66</strong><span>Comuni</span></div>
+      <div><strong>48</strong><span>Commesse valorizzate</span></div>
       <div><strong id="adminPendingSync">0</strong><span>Da sincronizzare</span></div>
     </div>
 
@@ -314,7 +251,7 @@
         <label>Impresa<input id="adminCompany" placeholder="Impresa / aggiudicatario" /></label>
         <label>Squadra<input id="adminTeam" placeholder="Es. Squadra 02" /></label>
       </div>
-      <label>Commesse / Comuni assegnati
+      <label>Commesse valorizzate assegnate
         <select id="adminMunicipalities" multiple size="8"></select>
       </label>
       <label class="toggle-row"><input id="adminEnabled" type="checkbox" checked /> Utenza attiva</label>
