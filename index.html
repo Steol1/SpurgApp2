@@ -27,7 +27,7 @@
 <main>
   <section id="loginView" class="view active">
     <div class="card hero login-card">
-      <div class="login-mark">SA</div>
+      <div class="login-mark">SpurgApp</div>
       <div class="eyebrow">ACCESSO SPURGAPP</div>
       <h2>Identificazione operatore</h2>
       <p class="muted">In produzione l'accesso sarà gestito da Microsoft Entra ID. In questa build usiamo utenze locali create dall'area Admin per completare e collaudare il flusso.</p>
@@ -215,9 +215,14 @@
         <button type="button" class="choice-btn" data-asset="Altro">Altro</button>
       </div>
       <input id="assetType" type="hidden" value="Caditoia">
-      <label>Condizione iniziale
-        <select id="initialCondition"><option>Normale</option><option>Molto ostruito</option><option>Pieno</option><option>Non apribile</option><option>Danneggiato</option></select>
-      </label>
+      <div class="field-label">Condizione iniziale</div>
+      <div class="choice-grid condition-grid" id="initialConditionChoices" role="group" aria-label="Condizione iniziale">
+        <button type="button" class="choice-btn selected" data-condition="Normale">Normale</button>
+        <button type="button" class="choice-btn" data-condition="Pieno">Pieno</button>
+        <button type="button" class="choice-btn" data-condition="Non apribile">Non apribile</button>
+        <button type="button" class="choice-btn" data-condition="Danneggiato">Danneggiato</button>
+      </div>
+      <input id="initialCondition" type="hidden" value="Normale">
     </div>
 
     <div class="card">
@@ -334,12 +339,6 @@
 
 </main>
 
-<div id="hardwareHint" class="hardware-hint" aria-live="polite">
-  <div class="hardware-key">VOL +</div>
-  <div><small>AZIONE PRINCIPALE</small><strong id="hardwareActionLabel">—</strong></div>
-  <div class="hardware-key secondary-key">VOL −</div>
-  <div class="hardware-back"><small>INDIETRO</small></div>
-</div>
 <div id="toast" class="toast"></div>
 <script src="app.js"></script>
 </body>

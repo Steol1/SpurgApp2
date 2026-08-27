@@ -94,7 +94,7 @@ function dbPut(obj){return new Promise((res,rej)=>{const tx=db.transaction(STORE
 function dbDelete(id){return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
 function dbRowsForJob(key){return new Promise((res,rej)=>{const tx=db.transaction(STORE);const idx=tx.objectStore(STORE).index('jobKey');const r=idx.getAll(key);r.onsuccess=()=>res(r.result.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)));r.onerror=()=>rej(r.error)})}
 
-function show(view){$$('.view').forEach(v=>v.classList.remove('active'));$('#'+view).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(view==='listView')renderFullList();if(view==='anomalyView')renderAnomalies();if(view==='mapView')renderMap();if(view==='adminView')renderAdmin();const h=$('#hardwareHint');if(h)h.style.display=view==='loginView'||view==='adminView'?'none':'grid';setTimeout(updateHardwareHint,0)}
+function show(view){$$('.view').forEach(v=>v.classList.remove('active'));$('#'+view).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});if(view==='listView')renderFullList();if(view==='anomalyView')renderAnomalies();if(view==='mapView')renderMap();if(view==='adminView')renderAdmin();setTimeout(updateHardwareHint,0)}
 
 async function refresh(){if(!currentJob)return;currentRows=await dbRowsForJob(jobKey(currentJob));renderDashboard()}
 function renderDashboard(){
@@ -110,7 +110,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;',
 function nextId(){const prefix=safePrefix(currentJob.municipality), y=new Date().getFullYear();let max=0;for(const r of currentRows){const m=r.id.match(/-(\d{4})$/);if(m)max=Math.max(max,+m[1])}return `${prefix}-${y}-${String(max+1).padStart(4,'0')}`}
 function newDraft(){draft={id:nextId(),jobKey:jobKey(currentJob),jobName:currentJob.jobName,municipality:currentJob.municipality,target:currentJob.target,createdAt:nowIso(),assetType:'Caditoia',initialCondition:'Normale',outcome:'Pulito',notes:'',beforeGps:null,afterGps:null,beforePhoto:null,afterPhoto:null,beforeAt:null,afterAt:null,duplicateCandidate:null,operatorId:currentUser?.id||null,operatorName:currentUser?.fullName||currentUser?.username||'',operatorRole:currentUser?.role||'',company:currentUser?.company||'',team:currentUser?.team||'',syncState:'PENDING'};$('#draftId').textContent=draft.id;resetCaptureUI();show('captureView')}
 function resetCaptureUI(){
-  ['beforePreview','afterPreview'].forEach(id=>{$('#'+id).innerHTML='Nessuna foto'});$('#beforeMeta').textContent='';$('#afterMeta').textContent='';$('#assetType').value='Caditoia';$('#initialCondition').value='Normale';$('#outcome').value='Pulito';setChoice('assetType','Caditoia');setChoice('outcome','Pulito');$('#notes').value='';$('#duplicateConfirm').checked=false;$('#duplicateConfirmWrap').classList.add('hidden');$('#validationBox').className='validation';$('#validationBox').textContent='Completa foto PRIMA e DOPO per ottenere la validazione.'
+  ['beforePreview','afterPreview'].forEach(id=>{$('#'+id).innerHTML='Nessuna foto'});$('#beforeMeta').textContent='';$('#afterMeta').textContent='';$('#assetType').value='Caditoia';$('#initialCondition').value='Normale';$('#outcome').value='Pulito';setChoice('assetType','Caditoia');setChoice('initialCondition','Normale');setChoice('outcome','Pulito');$('#notes').value='';$('#duplicateConfirm').checked=false;$('#duplicateConfirmWrap').classList.add('hidden');$('#validationBox').className='validation';$('#validationBox').textContent='Completa foto PRIMA e DOPO per ottenere la validazione.'
 }
 
 function getGps(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('Geolocalizzazione non disponibile'));navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy,altitude:p.coords.altitude,heading:p.coords.heading,speed:p.coords.speed,capturedAt:nowIso()}),e=>rej(new Error(e.message)),{enableHighAccuracy:true,timeout:15000,maximumAge:0})})}
@@ -182,12 +182,9 @@ function getBackAction(){
   return null;
 }
 function updateHardwareHint(){
-  const h=$('#hardwareHint'), lab=$('#hardwareActionLabel'); if(!h||!lab)return;
-  if(['loginView','adminView'].includes(activeViewId())){h.style.display='none';return}else h.style.display='grid';
   $$('.primary-action').forEach(el=>el.classList.remove('primary-action'));
   const a=getPrimaryAction();
-  if(a?.el){a.el.classList.add('primary-action');lab.textContent=a.label;h.style.display='grid'}
-  else {lab.textContent='NESSUNA AZIONE';h.style.display='grid'}
+  if(a?.el) a.el.classList.add('primary-action');
 }
 function triggerPrimaryHardware(source='hardware'){
   const a=getPrimaryAction();
@@ -226,13 +223,15 @@ window.PozzettiNativeCamera={
 
 function setChoice(kind,value){
   const input=$('#'+kind); if(input) input.value=value;
-  const attr=kind==='assetType'?'data-asset':'data-outcome';
-  $$('['+attr+']').forEach(btn=>btn.classList.toggle('selected',btn.getAttribute(attr)===value));
+  const attrs={assetType:'data-asset',initialCondition:'data-condition',outcome:'data-outcome'};
+  const attr=attrs[kind];
+  if(attr) $$('['+attr+']').forEach(btn=>btn.classList.toggle('selected',btn.getAttribute(attr)===value));
   if(kind==='outcome') validateDraft();
   setTimeout(updateHardwareHint,40);
 }
 function bindChoiceButtons(){
   $$('[data-asset]').forEach(btn=>btn.onclick=()=>setChoice('assetType',btn.dataset.asset));
+  $$('[data-condition]').forEach(btn=>btn.onclick=()=>setChoice('initialCondition',btn.dataset.condition));
   $$('[data-outcome]').forEach(btn=>btn.onclick=()=>setChoice('outcome',btn.dataset.outcome));
 }
 
@@ -257,7 +256,7 @@ function bind(){
   $('#beforeBtn').onclick=()=>beginCapture('before');$('#afterBtn').onclick=()=>beginCapture('after');$('#beforeInput').onchange=e=>photoChosen('before',e.target.files[0]);$('#afterInput').onchange=e=>photoChosen('after',e.target.files[0]);$('#saveBtn').onclick=saveDraft;$('#duplicateConfirm').onchange=validateDraft;$('#searchInput').oninput=renderFullList;
   $('#csvBtn').onclick=exportCsv;$('#geoBtn').onclick=exportGeo;$('#reportBtn').onclick=report;$('#wipeBtn').onclick=wipe;
   window.addEventListener('keydown',physicalKeyAction);
-  ['beforeInput','afterInput','duplicateConfirm','initialCondition'].forEach(id=>$('#'+id)?.addEventListener('change',()=>setTimeout(updateHardwareHint,60)));
+  ['beforeInput','afterInput','duplicateConfirm'].forEach(id=>$('#'+id)?.addEventListener('change',()=>setTimeout(updateHardwareHint,60)));
   ['beforeBtn','afterBtn','saveBtn','newBtn','openJobBtn'].forEach(id=>$('#'+id)?.addEventListener('click',()=>setTimeout(updateHardwareHint,120)));
   const net=()=>{$('#netBadge').textContent=navigator.onLine?'● ONLINE':'● OFFLINE';$('#netBadge').classList.toggle('off',!navigator.onLine)};window.addEventListener('online',net);window.addEventListener('offline',net);net();updateHardwareHint();
 }
