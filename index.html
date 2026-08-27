@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0a1a23" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Pozzetti v4 | Rendicontazione Spurghi</title>
+  <title>SpurgApp v8 | Rendicontazione Spurghi</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
@@ -15,13 +15,34 @@
 <header class="topbar">
   <div>
     <div class="eyebrow">RENDICONTAZIONE SPURGHI</div>
-    <h1>Pozzetti</h1>
+    <h1>SpurgApp</h1>
   </div>
-  <div id="netBadge" class="badge">● ONLINE</div>
+  <div class="top-actions">
+    <button id="adminTopBtn" class="top-mini hidden" type="button">ADMIN</button>
+    <button id="userTopBtn" class="top-user hidden" type="button">UTENTE</button>
+    <div id="netBadge" class="badge">● ONLINE</div>
+  </div>
 </header>
 
 <main>
-  <section id="setupView" class="view active">
+  <section id="loginView" class="view active">
+    <div class="card hero login-card">
+      <div class="login-mark">SA</div>
+      <div class="eyebrow">ACCESSO SPURGAPP</div>
+      <h2>Identificazione operatore</h2>
+      <p class="muted">In produzione l'accesso sarà gestito da Microsoft Entra ID. In questa build usiamo utenze locali create dall'area Admin per completare e collaudare il flusso.</p>
+      <label>Nome utente
+        <input id="loginUsername" autocomplete="username" placeholder="Nome utente" />
+      </label>
+      <label>Password
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" />
+      </label>
+      <button id="loginBtn" class="btn primary big">ACCEDI</button>
+      <div class="dev-credentials"><strong>Primo accesso sviluppo</strong><br>Utente: <code>admin</code> · Password: <code>admin</code><br><small>Da eliminare quando collegheremo Microsoft Entra ID.</small></div>
+    </div>
+  </section>
+
+  <section id="setupView" class="view">
     <div class="card hero">
       <h2>Apri una commessa</h2>
       <p>Definisci il Comune e il numero di pozzetti previsti. Il censimento nascerà sul campo, intervento dopo intervento.</p>
@@ -129,6 +150,12 @@
         <div id="jobTitle" class="eyebrow"></div>
         <h2 id="municipalityTitle"></h2>
       </div>
+    </div>
+
+    <div id="operatorContext" class="operator-context"></div>
+    <div class="sync-card">
+      <div><div class="eyebrow">SINCRONIZZAZIONE</div><strong id="syncHeadline">Archivio locale</strong><div id="syncSub" class="muted">Microsoft 365 non ancora collegato</div></div>
+      <div id="syncCount" class="sync-count">0</div>
     </div>
 
     <div class="progress-card">
@@ -243,7 +270,7 @@
     <div class="jobhead"><button data-go="dashboardView" class="iconbtn">‹</button><div><div class="eyebrow">OUTPUT DI GARA</div><h2>Esporta</h2></div></div>
     <div class="card">
       <h3>Rendicontazione tabellare</h3>
-      <p>Una riga per pozzetto, con coordinate PRIMA/DOPO, accuratezza, distanza, tempi, esito e stato di validazione.</p>
+      <p>Una riga per pozzetto, con coordinate PRIMA/DOPO, accuratezza, distanza, esito e stato di validazione.</p>
       <button id="csvBtn" class="btn primary big">SCARICA CSV</button>
     </div>
     <div class="card">
@@ -261,6 +288,50 @@
       <button id="wipeBtn" class="btn danger">CANCELLA DATI DELLA COMMESSA</button>
     </div>
   </section>
+
+  <section id="adminView" class="view">
+    <div class="jobhead"><button id="adminBackBtn" class="iconbtn">‹</button><div><div class="eyebrow">AMBIENTE RISERVATO</div><h2>Amministrazione</h2></div></div>
+    <div class="admin-kpis">
+      <div><strong id="adminUsersCount">0</strong><span>Utenti</span></div>
+      <div><strong id="adminActiveCount">0</strong><span>Attivi</span></div>
+      <div><strong>66</strong><span>Comuni</span></div>
+      <div><strong id="adminPendingSync">0</strong><span>Da sincronizzare</span></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Crea / modifica utenza</div>
+      <input id="editUserId" type="hidden" />
+      <div class="form-grid">
+        <label>Nome e cognome<input id="adminFullName" placeholder="Es. Mario Rossi" /></label>
+        <label>Username<input id="adminUsername" placeholder="Es. m.rossi" /></label>
+        <label>Password temporanea<input id="adminPassword" type="password" placeholder="Password temporanea" /></label>
+        <label>Ruolo<select id="adminRole"><option value="OPERATOR">OPERATORE</option><option value="SUPERVISOR">SUPERVISORE</option><option value="ADMIN">ADMIN</option></select></label>
+        <label>Impresa<input id="adminCompany" placeholder="Impresa / aggiudicatario" /></label>
+        <label>Squadra<input id="adminTeam" placeholder="Es. Squadra 02" /></label>
+      </div>
+      <label>Commesse / Comuni assegnati
+        <select id="adminMunicipalities" multiple size="8"></select>
+      </label>
+      <label class="toggle-row"><input id="adminEnabled" type="checkbox" checked /> Utenza attiva</label>
+      <div class="grid2">
+        <button id="saveUserBtn" class="btn primary">SALVA UTENTE</button>
+        <button id="clearUserBtn" class="btn secondary">NUOVA UTENZA</button>
+      </div>
+      <p class="admin-note">Le password di questa build sono solo per il collaudo locale. Con Entra ID SpurgApp non conserverà password proprie.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Utenti codificati</div>
+      <div id="adminUserList" class="user-list"></div>
+    </div>
+
+    <div class="card m365-card">
+      <div class="section-title">Target Microsoft 365</div>
+      <div class="m365-grid"><span>Entra ID</span><b>LOGIN</b><span>SharePoint List</span><b>DATI</b><span>Document Library</span><b>FOTO</b><span>Microsoft Graph</span><b>SYNC</b></div>
+      <p class="muted">Stato attuale: connettore non configurato. Gli interventi restano in IndexedDB e vengono marcati “da sincronizzare”.</p>
+    </div>
+  </section>
+
 </main>
 
 <div id="hardwareHint" class="hardware-hint" aria-live="polite">
