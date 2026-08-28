@@ -8,23 +8,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>SpurgApp | Tracciabilità digitale degli interventi di spurgo</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/logo-spurgapp.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/logo-spurgapp.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <header class="topbar">
   <div class="top-brand">
     <div class="top-logo-inline" aria-hidden="true">
-      <svg class="top-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SpurgApp">
-        <rect x="34" y="34" width="444" height="444" rx="92" fill="#ff7a00"/>
-        <rect x="66" y="66" width="380" height="380" rx="70" fill="#07131a" stroke="#07131a" stroke-width="12"/>
-        <g fill="none" stroke="#ff7a00" stroke-width="16" stroke-linecap="round" opacity=".95">
-          <path d="M112 142h288M112 198h288M112 256h288M112 314h288M112 370h288"/>
-          <path d="M150 110v292M218 110v292M294 110v292M362 110v292" opacity=".55"/>
-        </g>
-        <path d="M352 154c-20-20-55-32-94-32-69 0-116 31-116 80 0 47 38 67 106 78 60 10 78 18 78 39 0 22-26 35-65 35-42 0-79-14-108-42" fill="none" stroke="#ff7a00" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="96" cy="96" r="15" fill="#ff7a00"/><circle cx="416" cy="96" r="15" fill="#ff7a00"/><circle cx="96" cy="416" r="15" fill="#ff7a00"/><circle cx="416" cy="416" r="15" fill="#ff7a00"/>
-      </svg>
+      <img class="top-logo-svg" src="icons/logo-spurgapp.png" alt="" />
     </div>
     <div class="top-brand-copy">
       <div class="top-name"><span>Spurg</span><b>App</b></div>
@@ -52,7 +44,7 @@
           <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" />
         </label>
         <button id="loginBtn" class="btn primary big">ACCEDI · VOL +</button>
-        <div class="cover-version">Versione 12</div>
+        <div class="cover-version">Versione 12.3</div>
         <div class="dev-credentials"><strong>Credenziali di test</strong><br><code>admin / admin</code> · profilo <strong>ADMIN</strong><br><code>supervisor / supervisor</code> · profilo <strong>SUPERVISORE</strong><br><code>operatore / operatore</code> · profilo <strong>OPERATORE</strong><br><small>Da eliminare quando collegheremo Microsoft Entra ID.</small></div>
       </div>
 
@@ -61,7 +53,20 @@
         <div class="feature-row"><div class="feature-icon">◉</div><div><strong>Rilievi e fotografie</strong><span>Rileva i pozzetti sul campo e documenta ogni intervento.</span></div></div>
         <div class="feature-row"><div class="feature-icon">✓</div><div><strong>Rendicontazione</strong><span>Traccia e rendiconta gli interventi in modo semplice e rapido.</span></div></div>
         <div class="feature-row secure"><div class="feature-icon">✓</div><div><strong>Dati sicuri e sincronizzati</strong><span>I dati saranno disponibili sui sistemi aziendali Microsoft 365.</span></div></div>
-        <div class="service-skyline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span class="truck">▰</span></div>
+        <div class="service-skyline" aria-hidden="true">
+  <svg viewBox="0 0 1000 165" preserveAspectRatio="none" role="presentation">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 142V103h42v39 M67 142V78h58v64 M132 142v-28h32v28 M172 142V90h51v52 M230 142v-49h34v49 M270 142v-25h47v25 M326 142V71h58v71 M392 142v-41h35v41 M435 142v-23h46v23 M489 142V84h54v58 M552 142v-32h41v32 M601 142v-55h43v55 M650 142v-26h37v26 M696 142V97h39v45"/>
+      <path d="M734 142h25l11-46h116l24 16 12 30h38"/>
+      <path d="M775 96h89c18 0 31 6 43 18l16 16v12H765z"/>
+      <path d="M805 96v-18h62l12 18"/>
+      <circle cx="798" cy="144" r="14"/><circle cx="894" cy="144" r="14"/>
+      <path d="M950 142v-38h20v38 M16 142h965"/>
+      <path d="M102 78v-18h18v18 M337 71v-24h28v24 M504 84v-18h23v18 M609 87v-24h27v24" opacity=".75"/>
+      <path d="M43 103l8-16 8 16 M182 90l15-18 15 18 M500 84l16-20 16 20 M604 87l18-24 18 24" opacity=".65"/>
+    </g>
+  </svg>
+</div>
       </aside>
     </div>
   </section>
@@ -266,6 +271,7 @@
       <label>Commesse valorizzate assegnate
         <select id="adminMunicipalities" multiple size="8"></select>
       </label>
+      <div class="admin-note test-mode-note"><strong>Modalità test:</strong> le assegnazioni vengono salvate, ma durante il collaudo tutti i profili vedono tutti i Comuni valorizzati. In produzione verrà applicata la profilazione per operatore.</div>
       <label class="toggle-row"><input id="adminEnabled" type="checkbox" checked /> Utenza attiva</label>
       <div class="grid2">
         <button id="saveUserBtn" class="btn primary">SALVA UTENTE · VOL +</button>

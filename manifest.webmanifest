@@ -6,5 +6,7 @@
   "background_color":"#07131a",
   "theme_color":"#0a1a23",
   "description":"PWA per censimento e rendicontazione fotografica georeferenziata di pozzetti, caditoie e griglie.",
-  "icons":[{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "icons":[
+    {"src":"icons/logo-spurgapp.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
 }

@@ -122,3 +122,24 @@ main{max-width:var(--content-max)}
 @media (max-width: 760px){
   .top-logo-inline{width:56px;height:56px;flex-basis:56px}
 }
+
+/* v12.1 - skyline città + autobotte/spurgo */
+.service-skyline{
+  height:88px;
+  margin-top:22px;
+  display:block;
+  color:#627b87;
+  opacity:.58;
+  overflow:hidden;
+}
+.service-skyline svg{width:100%;height:100%;display:block}
+@media(max-width:760px){
+  .service-skyline{display:block;height:60px;margin-top:12px;opacity:.48}
+}
+
+/* v12.2 - indicazione modalità test Comuni */
+.test-mode-note{margin:8px 0 16px;padding:12px 14px;border:1px solid #6d5418;border-radius:13px;background:#2d260f;color:#f4d77b}
+
+/* v12.3 - logo ufficiale raster */
+.top-logo-inline{overflow:hidden;border-radius:18px}
+.top-logo-svg{width:100%;height:100%;display:block;object-fit:contain;image-rendering:auto}

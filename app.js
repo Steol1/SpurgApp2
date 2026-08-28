@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const DB_NAME='pozzettiDB'; const DB_VERSION=1; const STORE='interventions';
 let db, currentJob=null, currentRows=[], draft=null, timerHandle=null, currentUser=null;
-const USERS_KEY='spurgappUsersV12'; const SESSION_KEY='spurgappSessionV12';
+const USERS_KEY='spurgappUsersV12_2'; const SESSION_KEY='spurgappSessionV12_2';
 
 const LOCAL_DEV = ['localhost','127.0.0.1'].includes(location.hostname);
 async function cleanupDevPwaCache(){
@@ -23,15 +23,19 @@ const JOB_CATALOG_2026 = [
 
 const ACTIVE_JOB_CATALOG_2026 = JOB_CATALOG_2026.filter(j=>Number(j.target)>0);
 
+// Modalità collaudo: tutti i profili vedono tutti i Comuni con quantità > 0.
+// In produzione impostare a false per applicare le assegnazioni definite dall'ADMIN.
+const TEST_ALL_MUNICIPALITIES = true;
 
-function defaultUsers(){return [{id:'USR-ADMIN',fullName:'Stefano',username:'admin',password:'admin',role:'ADMIN',company:'Committente',team:'Direzione',municipalities:JOB_CATALOG_2026.map(j=>j.municipality),enabled:true,createdAt:nowIso()},{id:'USR-SUP-01',fullName:'Coordinatore Squadre',username:'supervisor',password:'supervisor',role:'SUPERVISOR',company:'Impresa Spurghi',team:'Coordinamento',municipalities:ACTIVE_JOB_CATALOG_2026.map(j=>j.municipality),enabled:true,createdAt:nowIso()},{id:'USR-OP-01',fullName:'Operatore Demo',username:'operatore',password:'operatore',role:'OPERATOR',company:'Impresa Spurghi',team:'Squadra 1',municipalities:['ANNONE DI BRIANZA','CALCO','MERATE','OGGIONO','PESCATE'],enabled:true,createdAt:nowIso()}]}
+
+function defaultUsers(){return [{id:'USR-ADMIN',fullName:'Stefano',username:'admin',password:'admin',role:'ADMIN',company:'Committente',team:'Direzione',municipalities:JOB_CATALOG_2026.map(j=>j.municipality),enabled:true,createdAt:nowIso()},{id:'USR-SUP-01',fullName:'Coordinatore Squadre',username:'supervisor',password:'supervisor',role:'SUPERVISOR',company:'Impresa Spurghi',team:'Coordinamento',municipalities:ACTIVE_JOB_CATALOG_2026.map(j=>j.municipality),enabled:true,createdAt:nowIso()},{id:'USR-OP-01',fullName:'Operatore Demo',username:'operatore',password:'operatore',role:'OPERATOR',company:'Impresa Spurghi',team:'Squadra 1',municipalities:ACTIVE_JOB_CATALOG_2026.map(j=>j.municipality),enabled:true,createdAt:nowIso()}]}
 function getUsers(){try{const v=JSON.parse(localStorage.getItem(USERS_KEY)||'null');return Array.isArray(v)&&v.length?v:defaultUsers()}catch(_e){return defaultUsers()}}
 function setUsers(users){localStorage.setItem(USERS_KEY,JSON.stringify(users))}
 function ensureUsers(){if(!localStorage.getItem(USERS_KEY))setUsers(defaultUsers())}
 function sessionUser(){const id=localStorage.getItem(SESSION_KEY);return getUsers().find(u=>u.id===id&&u.enabled)||null}
 function canAdmin(){return currentUser?.role==='ADMIN'}
 function userJobStorageKey(){return 'pozzettiCurrentJob:'+(currentUser?.id||'anonymous')}
-function assignedMunicipalities(){if(!currentUser)return[];if(currentUser.role==='ADMIN'||currentUser.role==='SUPERVISOR')return ACTIVE_JOB_CATALOG_2026.map(j=>j.municipality);return currentUser.municipalities||[]}
+function assignedMunicipalities(){if(!currentUser)return[];if(TEST_ALL_MUNICIPALITIES)return ACTIVE_JOB_CATALOG_2026.map(j=>j.municipality);if(currentUser.role==='ADMIN'||currentUser.role==='SUPERVISOR')return ACTIVE_JOB_CATALOG_2026.map(j=>j.municipality);return currentUser.municipalities||[]}
 function updateUserChrome(){
   const userBtn=$('#userTopBtn'), adminBtn=$('#adminTopBtn');
   if(!currentUser){userBtn?.classList.add('hidden');adminBtn?.classList.add('hidden');return}
@@ -51,7 +55,7 @@ function fillMunicipalitySelectForUser(){
   const sel=$('#municipality'), allowed=new Set(assignedMunicipalities());
   const rows=ACTIVE_JOB_CATALOG_2026.filter(j=>allowed.has(j.municipality));
   sel.innerHTML='<option value="">Seleziona Comune...</option>'+rows.map(j=>`<option value="${escapeHtml(j.municipality)}">${escapeHtml(j.municipality)}</option>`).join('');
-  $('#jobCatalogMeta').textContent=currentUser?.role==='OPERATOR'?`${rows.length} Comuni assegnati all'operatore.`:`${rows.length} Comuni disponibili.`;
+  $('#jobCatalogMeta').textContent=TEST_ALL_MUNICIPALITIES?`${rows.length} Comuni disponibili · modalità TEST.`:(currentUser?.role==='OPERATOR'?`${rows.length} Comuni assegnati all'operatore.`:`${rows.length} Comuni disponibili.`);
 }
 function syncPendingCount(){return currentRows.filter(r=>(r.syncState||'PENDING')!=='SYNCED').length}
 function renderSyncState(){if(!currentJob)return;const n=syncPendingCount();$('#syncCount').textContent=n;$('#syncHeadline').textContent=n?`${n} intervent${n===1?'o':'i'} da sincronizzare`:'Archivio locale allineato';$('#syncSub').textContent='Microsoft 365 non ancora collegato · dati conservati sul dispositivo';$('#operatorContext').innerHTML=`<strong>${escapeHtml(currentUser?.fullName||'')}</strong> · ${escapeHtml(({ADMIN:'ADMIN',SUPERVISOR:'SUPERVISORE',OPERATOR:'OPERATORE'}[currentUser?.role]||currentUser?.role||''))} ${currentUser?.team?'· '+escapeHtml(currentUser.team):''}`}
@@ -69,7 +73,7 @@ function setupJobCatalog(){
   const available=ACTIVE_JOB_CATALOG_2026.filter(j=>allowed.has(j.municipality));
   sel.innerHTML='<option value="">Seleziona Comune...</option>'+available.map(j=>`<option value="${escapeHtml(j.municipality)}">${escapeHtml(j.municipality)}</option>`).join('');
   sel.onchange=()=>applyCatalogSelection(sel.value);
-  $('#jobCatalogMeta').textContent=currentUser?.role==='OPERATOR'?`${assignedMunicipalities().length} Comuni assegnati.`:`${ACTIVE_JOB_CATALOG_2026.length} Comuni disponibili.`;
+  $('#jobCatalogMeta').textContent=TEST_ALL_MUNICIPALITIES?`${ACTIVE_JOB_CATALOG_2026.length} Comuni disponibili · modalità TEST.`:(currentUser?.role==='OPERATOR'?`${assignedMunicipalities().length} Comuni assegnati.`:`${ACTIVE_JOB_CATALOG_2026.length} Comuni disponibili.`);
 }
 function applyCatalogSelection(name, preserveTarget=false){
   const j=JOB_CATALOG_2026.find(x=>x.municipality===name);
