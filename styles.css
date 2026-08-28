@@ -143,3 +143,38 @@ main{max-width:var(--content-max)}
 /* v12.3 - logo ufficiale raster */
 .top-logo-inline{overflow:hidden;border-radius:18px}
 .top-logo-svg{width:100%;height:100%;display:block;object-fit:contain;image-rendering:auto}
+
+/* v12.4 - hero banner, logo embedded, skyline premium */
+.cover-hero{margin:0 0 20px;border-radius:28px;background:linear-gradient(135deg,#ff7a00 0%,#ff8c00 55%,#f67a00 100%);color:#10171c;box-shadow:0 18px 50px rgba(0,0,0,.24);overflow:hidden;position:relative}
+.cover-hero-grid{position:relative;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:28px 30px 26px}
+.cover-brandmark{display:flex;align-items:center;justify-content:center}
+.cover-hero-logo{width:168px;height:168px;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18))}
+.cover-hero-copy{position:relative;z-index:2}
+.cover-hero-title{font-size:92px;line-height:.92;font-weight:1000;letter-spacing:-.06em}
+.cover-hero-title span{color:#0f1720}.cover-hero-title b{color:#fff}
+.cover-hero-tagline{margin-top:12px;font-size:28px;font-weight:900;color:#10171c;line-height:1.1}
+.cover-hero-subline{margin-top:10px;font-size:20px;color:#1b252b;font-weight:500}
+.cover-hero-watermark{position:absolute;right:24px;top:10px;bottom:10px;display:flex;align-items:center;pointer-events:none;opacity:.12}
+.cover-hero-watermark img{width:210px;height:210px}
+.login-brand-row{display:flex;align-items:center;gap:18px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.login-brand-logo{width:84px;height:84px;display:block;flex:0 0 84px}
+.login-brand-name{font-size:72px;line-height:.9;font-weight:1000;letter-spacing:-.055em}
+.login-brand-name span{color:#fff}.login-brand-name b{color:var(--accent)}
+.login-brand-tag{margin-top:8px;font-size:22px;line-height:1.15;color:#d4e1e7;font-weight:500;max-width:380px}
+.service-skyline.rich{margin-top:22px;color:rgba(170,188,198,.45)}
+.service-skyline.rich svg{height:165px;width:100%;display:block}
+@media (max-width: 980px){
+  .cover-hero-grid{padding:22px 24px;gap:16px}
+  .cover-hero-logo{width:132px;height:132px}
+  .cover-hero-title{font-size:72px}.cover-hero-tagline{font-size:24px}.cover-hero-subline{font-size:18px}
+  .login-brand-logo{width:70px;height:70px;flex-basis:70px}.login-brand-name{font-size:58px}.login-brand-tag{font-size:18px}
+}
+@media (max-width: 760px){
+  .cover-hero{border-radius:22px;margin-bottom:14px}
+  .cover-hero-grid{grid-template-columns:1fr;padding:18px 18px 20px;gap:12px}
+  .cover-brandmark{justify-content:flex-start}.cover-hero-logo{width:92px;height:92px}
+  .cover-hero-title{font-size:44px}.cover-hero-tagline{font-size:18px}.cover-hero-subline{font-size:14px;max-width:none}
+  .cover-hero-watermark{right:10px;top:8px}.cover-hero-watermark img{width:110px;height:110px}
+  .login-brand-row{gap:12px}.login-brand-logo{width:56px;height:56px;flex-basis:56px}.login-brand-name{font-size:34px}.login-brand-tag{font-size:14px;max-width:none}
+  .service-skyline.rich svg{height:104px}
+}
