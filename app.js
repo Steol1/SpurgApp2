@@ -272,3 +272,6 @@ function bind(){
 }
 
 (async function init(){try{await cleanupDevPwaCache();await openDB();bind();currentUser=sessionUser();updateUserChrome();if(currentUser)await loadUserWorkspace();else show('loginView');if('serviceWorker' in navigator && location.protocol!=='file:' && !LOCAL_DEV) navigator.serviceWorker.register('./sw.js')}catch(e){console.error(e);alert('Errore inizializzazione app: '+e.message)}})();
+
+// v12.6 password toggle
+document.addEventListener('click', function(e){ if(e.target && e.target.id==='togglePasswordBtn'){ const inp=document.getElementById('loginPassword'); if(!inp) return; inp.type = inp.type==='password' ? 'text' : 'password'; e.target.textContent = inp.type==='password' ? '◉' : '◎'; } });
