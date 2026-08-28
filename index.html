@@ -14,7 +14,18 @@
 <body>
 <header class="topbar">
   <div class="top-brand">
-    <img class="top-logo" src="icons/icon.svg" alt="" />
+    <div class="top-logo-inline" aria-hidden="true">
+      <svg class="top-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SpurgApp">
+        <rect x="34" y="34" width="444" height="444" rx="92" fill="#ff7a00"/>
+        <rect x="66" y="66" width="380" height="380" rx="70" fill="#07131a" stroke="#07131a" stroke-width="12"/>
+        <g fill="none" stroke="#ff7a00" stroke-width="16" stroke-linecap="round" opacity=".95">
+          <path d="M112 142h288M112 198h288M112 256h288M112 314h288M112 370h288"/>
+          <path d="M150 110v292M218 110v292M294 110v292M362 110v292" opacity=".55"/>
+        </g>
+        <path d="M352 154c-20-20-55-32-94-32-69 0-116 31-116 80 0 47 38 67 106 78 60 10 78 18 78 39 0 22-26 35-65 35-42 0-79-14-108-42" fill="none" stroke="#ff7a00" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="96" cy="96" r="15" fill="#ff7a00"/><circle cx="416" cy="96" r="15" fill="#ff7a00"/><circle cx="96" cy="416" r="15" fill="#ff7a00"/><circle cx="416" cy="416" r="15" fill="#ff7a00"/>
+      </svg>
+    </div>
     <div class="top-brand-copy">
       <div class="top-name"><span>Spurg</span><b>App</b></div>
       <div class="top-tagline">Tracciabilità digitale degli interventi di spurgo</div>
@@ -40,9 +51,9 @@
         <label>Password
           <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password" />
         </label>
-        <button id="loginBtn" class="btn primary big">ACCEDI</button>
-        <div class="cover-version">Versione 11.1</div>
-        <div class="dev-credentials"><strong>Primo accesso sviluppo</strong><br>Utente: <code>admin</code> · Password: <code>admin</code><br><small>Da eliminare quando collegheremo Microsoft Entra ID.</small></div>
+        <button id="loginBtn" class="btn primary big">ACCEDI · VOL +</button>
+        <div class="cover-version">Versione 12</div>
+        <div class="dev-credentials"><strong>Credenziali di test</strong><br><code>admin / admin</code> · profilo <strong>ADMIN</strong><br><code>supervisor / supervisor</code> · profilo <strong>SUPERVISORE</strong><br><code>operatore / operatore</code> · profilo <strong>OPERATORE</strong><br><small>Da eliminare quando collegheremo Microsoft Entra ID.</small></div>
       </div>
 
       <aside class="card login-features" aria-label="Funzioni SpurgApp">
@@ -74,7 +85,7 @@
       <label>Classificazione commessa
         <input id="jobClass" readonly />
       </label>
-      <button id="openJobBtn" class="btn primary big">APRI COMMESSA</button>
+      <button id="openJobBtn" class="btn primary big">APRI COMMESSA · VOL +</button>
     </div>
     <div class="card small-note">
       <strong>Regola del sistema:</strong> il record nasce dalla foto PRIMA con coordinate GPS. Senza foto DOPO e controlli minimi non diventa rendicontabile. I Comuni con quantità non definita restano distinti da quelli con quantità pari a zero.
@@ -112,13 +123,13 @@
       </div>
     </div>
 
-    <button id="newBtn" class="btn capture">📷 NUOVO POZZETTO</button>
+    <button id="newBtn" class="btn capture">📷 NUOVO POZZETTO · VOL +</button>
 
     <div class="grid2">
-      <button data-go="mapView" class="btn secondary">🗺 MAPPA</button>
-      <button data-go="listView" class="btn secondary">📋 INTERVENTI</button>
-      <button data-go="anomalyView" class="btn secondary">⚠️ ANOMALIE</button>
-      <button id="outputBtn" data-go="exportView" class="btn secondary hidden">⬇️ OUTPUT</button>
+      <button data-go="mapView" class="btn secondary">🗺 MAPPA · VOL +</button>
+      <button data-go="listView" class="btn secondary">📋 INTERVENTI · VOL +</button>
+      <button data-go="anomalyView" class="btn secondary">⚠️ ANOMALIE · VOL +</button>
+      <button id="outputBtn" data-go="exportView" class="btn secondary hidden">⬇️ OUTPUT · VOL +</button>
     </div>
 
     <div class="card recent">
@@ -138,7 +149,7 @@
     <div class="card">
       <h3>1. Stato di fatto</h3>
       <div id="beforePreview" class="photo-placeholder">Nessuna foto</div>
-      <button id="beforeBtn" class="btn primary big field-action">📷 SCATTA FOTO PRIMA</button>
+      <button id="beforeBtn" class="btn primary big field-action">📷 SCATTA FOTO PRIMA · VOL +</button>
       <input id="beforeInput" class="hidden" type="file" accept="image/*" capture="environment" />
       <div id="beforeMeta" class="meta"></div>
     </div>
@@ -167,7 +178,7 @@
       <h3>3. LAVORO ESEGUITO</h3>
       <p class="muted">Scattare la foto con il pozzetto ancora aperto e la pulizia visibile.</p>
       <div id="afterPreview" class="photo-placeholder">Nessuna foto</div>
-      <button id="afterBtn" class="btn primary big field-action">📷 SCATTA FOTO DOPO</button>
+      <button id="afterBtn" class="btn primary big field-action">📷 SCATTA FOTO DOPO · VOL +</button>
       <input id="afterInput" class="hidden" type="file" accept="image/*" capture="environment" />
       <div id="afterMeta" class="meta"></div>
     </div>
@@ -187,7 +198,7 @@
       </label>
       <div id="validationBox" class="validation"></div>
       <label id="duplicateConfirmWrap" class="check hidden"><input id="duplicateConfirm" type="checkbox" /> Confermo che è un pozzetto distinto da quello vicino già censito.</label>
-      <button id="saveBtn" class="btn success big field-action">✓ CHIUDI E RENDICONTA</button>
+      <button id="saveBtn" class="btn success big field-action">✓ CHIUDI E RENDICONTA · VOL +</button>
     </div>
   </section>
 
@@ -214,21 +225,21 @@
     <div class="card">
       <h3>Rendicontazione tabellare</h3>
       <p>Una riga per pozzetto, con coordinate PRIMA/DOPO, accuratezza, distanza, esito e stato di validazione.</p>
-      <button id="csvBtn" class="btn primary big">SCARICA CSV</button>
+      <button id="csvBtn" class="btn primary big">SCARICA CSV · VOL +</button>
     </div>
     <div class="card">
       <h3>GIS</h3>
       <p>FeatureCollection GeoJSON utilizzabile in QGIS e altri sistemi cartografici.</p>
-      <button id="geoBtn" class="btn primary big">SCARICA GEOJSON</button>
+      <button id="geoBtn" class="btn primary big">SCARICA GEOJSON · VOL +</button>
     </div>
     <div class="card">
       <h3>Report fotografico</h3>
       <p>Genera un registro stampabile con scheda PRIMA/DOPO per ogni intervento. Dal browser può essere salvato in PDF.</p>
-      <button id="reportBtn" class="btn secondary big">GENERA REPORT</button>
+      <button id="reportBtn" class="btn secondary big">GENERA REPORT · VOL +</button>
     </div>
     <div class="card dangerzone">
       <h3>Gestione dati locali</h3>
-      <button id="wipeBtn" class="btn danger">CANCELLA DATI DELLA COMMESSA</button>
+      <button id="wipeBtn" class="btn danger">CANCELLA DATI DELLA COMMESSA · VOL +</button>
     </div>
   </section>
 
@@ -257,8 +268,8 @@
       </label>
       <label class="toggle-row"><input id="adminEnabled" type="checkbox" checked /> Utenza attiva</label>
       <div class="grid2">
-        <button id="saveUserBtn" class="btn primary">SALVA UTENTE</button>
-        <button id="clearUserBtn" class="btn secondary">NUOVA UTENZA</button>
+        <button id="saveUserBtn" class="btn primary">SALVA UTENTE · VOL +</button>
+        <button id="clearUserBtn" class="btn secondary">NUOVA UTENZA · VOL +</button>
       </div>
       <p class="admin-note">Le password di questa build sono solo per il collaudo locale. Con Entra ID SpurgApp non conserverà password proprie.</p>
     </div>
